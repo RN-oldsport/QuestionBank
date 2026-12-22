@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data:; connect-src 'none'">
+<title>بانک سؤال | کارگاه طراحی سؤال</title>
+<style>
+/*fonts*/
+*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#192d46;font:15px Vazirmatn,Tahoma,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 3vw}header,footer,nav,#actions,.group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+header,footer{justify-content:space-between;gap:12px}header{margin-bottom:18px}h1{font-size:21px;margin:0}small,footer,aside{font-size:13px;color:#53657b}
+button,select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #d5dfe9;border-radius:6px;padding:0 9px;height:35px;cursor:pointer}
+button{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:hover,button.active{color:#075ab7;background:#e1efff}button.primary{background:#155cbc;color:white;border-color:#155cbc}
+svg{width:18px;height:18px}article{border:1px solid #cfd9e4;background:white;border-radius:12px;box-shadow:0 6px 22px #233e6310}
+nav{padding:7px 12px;border-bottom:1px solid #dee5ed;gap:6px}nav+nav,footer{background:#f8fafc}
+nav button{border:none;background:transparent;padding:0 7px;min-width:32px}
+.group{gap:1px;border-left:1px solid #dbe1ea;padding-left:6px}input[type=color]{width:30px;border:0;background:none;cursor:pointer}
+.tiptap{outline:none;min-height:395px;padding:25px 6%;line-height:2.15;font-size:18px;overflow-wrap:anywhere}
+.tiptap h2{font-size:1.25em;color:#165993;margin:0 0 8px}.tiptap p{margin:6px 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #9eafc4;min-width:40px;padding:3px 10px}th,.selectedCell{background:#e9f3ff}
+img{max-width:100%}.ProseMirror-selectednode{outline:2px solid #5e99db}
+math-field{direction:ltr;unicode-bidi:isolate;font-size:1.12em;vertical-align:middle}
+.tiptap math-field{background:#f1f7ff;border:1px solid #c9dfff;cursor:pointer;display:inline-block;border-radius:6px;max-width:100%}
+footer{padding:10px 18px;border-radius:0 0 12px 12px}aside{margin:12px 0}
+dialog{width:min(510px,94vw);border:0;border-radius:14px;color:inherit;box-shadow:0 14px 60px #13284433}
+dialog::backdrop{background:#10274066}dialog math-field{display:block;width:100%;margin:14px 0;font-size:24px}
+dialog button{margin:3px}dialog h3{margin:4px}
+@media print{header,nav,footer,aside,dialog{display:none}body,article,.tiptap math-field{background:white!important;border:none!important;box-shadow:none}main,.tiptap{padding:0}}
+</style>
+<main>
+<header><div><h1>طراحی سؤال</h1><small>بانک سؤال　 /　 نسخهٔ آزمایشی آفلاین</small></div><div id="actions"></div></header>
+<article>
+<nav id="format"></nav><nav id="insert"></nav>
+<div id="paper"></div>
+<footer><span id="stats"></span><span id="status" role="status">برای نگهداری سؤال، فایل JSON را ذخیره کنید.</span></footer>
+</article>
+<aside>سؤال ساختگی را با Ctrl + V از Word بچسبانید. تعداد فرمول‌های واردشده را پایین کادر بررسی کنید و برای ویرایش روی آن‌ها بزنید. عکس فرمول قابل تبدیل نیست.</aside>
+</main>
+<dialog id="modal"><h3>ویرایش عبارت</h3><div id="symbols" dir="ltr"></div><div id="holder"></div>
+<button class="primary" id="apply">ثبت عبارت</button><button id="cancel">انصراف</button></dialog>
+<script>/*bundle*/</script>
+</html>

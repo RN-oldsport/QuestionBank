@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایش ویرایشگر بانک سؤال</title>
+<link rel="stylesheet" href="node_modules/ckeditor5/dist/ckeditor5.css">
+<style>
+body{font:16px/1.9 Tahoma,sans-serif;background:#f2f6fa;color:#132b42;margin:4vw}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+section{background:white;padding:20px;border-radius:16px;min-width:0}
+h2{margin:0 0 12px;color:#006960}
+.tiptap,.ck-editor__editable{min-height:240px;padding:12px!important;border:1px solid #c3ced9;overflow-wrap:anywhere}
+button:not(.ck){background:#006960;color:white;border:none;padding:7px 13px;border-radius:6px;font:inherit;cursor:pointer;margin:3px}
+math-field{direction:ltr;display:inline-block;vertical-align:middle;min-width:55px}
+a{color:#006960}
+</style>
+<h1>آزمایش ویرایشگر بانک سؤال</h1>
+<p>یک متن نمونه از Word در هر دو کادر بچسبانید. جهت متن، جای منفی و پرانتز و حرکت مکان‌نما را مقایسه کنید. با بارگذاری دوباره، تغییرات پاک می‌شوند. فقط از سؤال ساختگی استفاده کنید.</p>
+<main>
+<section><h2>Tiptap + MathLive</h2>
+<div id="bar"></div><div id="tip"></div>
+<p>روی کسر کلیک کنید و مخرج را تغییر دهید.</p></section>
+<section><h2>CKEditor 5</h2><div id="ck"></div>
+<p>نسخهٔ پایه بدون افزونهٔ تجاری فرمول است. <a href="https://ckeditor.com/docs/ckeditor5/latest/features/math-and-chemical-equations.html" target="_blank" rel="noopener noreferrer">آزمایش فرمول در دموی آنلاین سازنده</a></p></section>
+</main>
+<script src="node_modules/mathlive/mathlive.min.js"></script>
+<script src="dist/demo.js"></script>
+</html>
