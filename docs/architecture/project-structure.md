@@ -1,6 +1,6 @@
 # ۲. ساختار پوشه‌های پروژه
 
-[← معرفی](01-introduction.md) · [فهرست](README.md) · [بعد: معماری →](03-architecture.md)
+[← معرفی](introduction.md) · [فهرست](../README.md) · [بعد: معماری →](overview.md)
 
 ## نمای کلی
 
@@ -74,11 +74,11 @@ integrated-systems/
 | `shared-ui` | `@integrated-systems/shared-ui` |
 | `shared-ui-ii` | `@medu/shared-ui` |
 
-جزئیات در [10-packages.md](10-packages.md).
+جزئیات در [10-packages.md](packages.md).
 
 ## `databases/`
 
-فقط فایل SQL اسکیما — **نه** migration زنده سرویس‌ها. برای راه‌اندازی اولیه لوکال. توضیح کامل: [06-databases.md](06-databases.md).
+فقط فایل SQL اسکیما — **نه** migration زنده سرویس‌ها. برای راه‌اندازی اولیه لوکال. توضیح کامل: [06-databases.md](database.md).
 
 ## `scripts/`
 

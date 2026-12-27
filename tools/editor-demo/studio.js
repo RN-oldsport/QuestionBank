@@ -10,6 +10,7 @@ import Subscript from '@tiptap/extension-subscript'
 import Superscript from '@tiptap/extension-superscript'
 import {createElement,Bold,Italic,Underline,Strikethrough,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,AlignJustify,List,ListOrdered,RemoveFormatting,Save,FolderOpen,Printer,ImagePlus,Table2,Sigma,FlaskConical,FilePlus,ArrowLeft,ArrowRight,Subscript as Sub,Superscript as Sup} from 'lucide'
 
+import {editCircuit,preview,validCircuit} from './circuit.js'
 const $=id=>document.getElementById(id)
 const say=msg=>$('status').textContent=msg
 MathfieldElement.fontsDirectory=null
@@ -28,10 +29,34 @@ const formula=Node.create({
     return {dom,ignoreMutation:()=>true,stopEvent:()=>true}
   }
 })
+const circuit=Node.create({
+  name:'circuit',group:'block',atom:true,
+  addAttributes:()=>({diagram:{default:null,rendered:false}}),
+  parseHTML:()=>[{tag:'div[data-diagram]',getAttrs:el=>{
+    try{
+      const diagram=JSON.parse(el.dataset.diagram)
+      return validCircuit(diagram)?{diagram}:false
+    }catch{return false}
+  }}],
+  renderHTML:({node})=>['div',{'data-diagram':JSON.stringify(node.attrs.diagram)},'مدار الکتریکی'],
+  addNodeView:()=>({node,getPos,editor})=>{
+    const dom=preview(node.attrs.diagram)
+    dom.title='ویرایش مدار'
+    dom.tabIndex=0
+    dom.setAttribute('role','button')
+    dom.onclick=()=>editCircuit(node.attrs.diagram,diagram=>{
+      editor.chain().focus().setNodeSelection(getPos()).updateAttributes('circuit',{diagram}).run()
+    })
+    dom.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();dom.click()}
+    }
+    return {dom,ignoreMutation:()=>true,stopEvent:()=>true}
+  }
+})
 const editor=new Editor({
   element:$('paper'),textDirection:'rtl',
   extensions:[StarterKit.configure({link:false}),TextStyleKit,TableKit,Image.configure({allowBase64:true}),
-    TextAlign.configure({types:['paragraph','heading']}),Subscript,Superscript,formula],
+    TextAlign.configure({types:['paragraph','heading']}),Subscript,Superscript,formula,circuit],
   content:String.raw`<h2>فیزیک  |  حرکت با سرعت ثابت</h2>
     <p>خودرویی با سرعت <span data-equation>v=-12.5\,\mathrm{m/s}</span> در یک مسیر مستقیم حرکت می‌کند.</p>
     <p>اگر زمان حرکت <strong>۴ ثانیه</strong> باشد، جابه‌جایی خودرو چند متر است؟</p>
@@ -122,6 +147,9 @@ for(const [label,tex] of [['a/b','\\frac{#?}{#?}'],['√','\\sqrt{#?}'],['x²','
 button(g,'فرمول',Sigma,()=>edit(''),'فرمول')
 button(g,'واکنش شیمی',FlaskConical,()=>edit('2\\mathrm{H}_2+\\mathrm{O}_2\\rightarrow 2\\mathrm{H}_2\\mathrm{O}'),'شیمی')
 g=group('insert')
+button(g,'مدار الکتریکی',null,()=>editCircuit(null,diagram=>{
+  editor.chain().focus().insertContent({type:'circuit',attrs:{diagram}}).run()
+}),'مدار الکتریکی')
 button(g,'جدول',Table2,()=>run('insertTable',{rows:3,cols:3,withHeaderRow:true}),'جدول')
 menu(g,'ویرایش جدول',['افزودن سطر','افزودن ستون','حذف سطر','حذف ستون','حذف جدول'],(_,i)=>{
   if(!run(['','addRowAfter','addColumnAfter','deleteRow','deleteColumn','deleteTable'][i]))say('ابتدا داخل جدول کلیک کنید.')
@@ -144,7 +172,11 @@ button(actions,'سؤال جدید',FilePlus,()=>{if(confirm('محتوای فعل
 button(actions,'باز کردن',FolderOpen,()=>pick('.json',async file=>{
   const data=JSON.parse(await file.text())
   if(data.schemaVersion!==1||data.doc?.type!=='doc')throw Error()
-  editor.schema.nodeFromJSON(data.doc).check()
+  const doc=editor.schema.nodeFromJSON(data.doc)
+  doc.check()
+  let invalid=false
+  doc.descendants(node=>{if(node.type.name==='circuit'&&!validCircuit(node.attrs.diagram))invalid=true})
+  if(invalid)return say('مدار فایل نامعتبر است. سؤال فعلی تغییر نکرد.')
   if(confirm('سؤال فعلی جایگزین شود؟')){
     editor.commands.setContent(data.doc,{errorOnInvalidContent:true})
     say('سؤال از فایل باز شد.')

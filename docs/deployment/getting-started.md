@@ -1,6 +1,6 @@
 # ۷. راه‌اندازی از صفر
 
-[← دیتابیس](06-databases.md) · [فهرست](README.md) · [بعد: توسعه →](08-development.md)
+[← دیتابیس](../architecture/database.md) · [فهرست](../README.md) · [بعد: توسعه →](../development%20agent%27s%20docs/development.md)
 
 راهنمای گام‌به‌گام برای توسعه‌دهندهٔ تازه‌وارد.
 
@@ -30,7 +30,7 @@ npm install
 
 ### ایجاد DB و اسکیما
 
-مطابق [06-databases.md](06-databases.md):
+مطابق [06-databases.md](../architecture/database.md):
 
 ```bash
 psql -h 127.0.0.1 -p 5432 -U postgres -f databases/00-create-databases.sql
@@ -138,7 +138,7 @@ npm run dev:shell
 
 ## ۷. اولین login
 
-با sandbox: [12-sandbox-fresh-setup.md](12-sandbox-fresh-setup.md) — موبایل `09120000001`، رمز `sandbox-dev`.
+با sandbox: [12-sandbox-fresh-setup.md](sandbox-fresh-setup.md) — موبایل `09120000001`، رمز `sandbox-dev`.
 
 روی PostgreSQL 5432: کاربر را از seed/migration SSO یا دستی در DB dev بسازید. برای ورود با رمز، `SSO_PASSWORD_LOGIN_ENABLED=true` در `.env` SSO.
 
@@ -152,7 +152,7 @@ npm run build
 
 ## ۹. مرحله بعد
 
-- [راه‌اندازی sandbox روی پورت جدا (5433)](12-sandbox-fresh-setup.md) — تست از صفر بدون تداخل با DB اصلی
-- [راهنمای توسعه](08-development.md)
-- [احراز هویت و IAM](09-authentication-and-iam.md)
-- [عیب‌یابی](11-troubleshooting.md)
+- [راه‌اندازی sandbox روی پورت جدا (5433)](sandbox-fresh-setup.md) — تست از صفر بدون تداخل با DB اصلی
+- [راهنمای توسعه](../development%20agent%27s%20docs/development.md)
+- [احراز هویت و IAM](../security/authentication-and-iam.md)
+- [عیب‌یابی](../operations/troubleshooting.md)

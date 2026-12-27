@@ -1,6 +1,6 @@
 # ۸. راهنمای توسعه
 
-[← راه‌اندازی](07-getting-started.md) · [فهرست](README.md) · [بعد: IAM →](09-authentication-and-iam.md)
+[← راه‌اندازی](../deployment/getting-started.md) · [فهرست](../README.md) · [بعد: IAM →](../security/authentication-and-iam.md)
 
 ## اسکریپت‌های npm در روت
 

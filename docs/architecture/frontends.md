@@ -1,6 +1,6 @@
 # ۵. فرانت‌اند و Shell
 
-[← سرویس‌ها](04-services.md) · [فهرست](README.md) · [بعد: دیتابیس →](06-databases.md)
+[← سرویس‌ها](modules.md) · [فهرست](../README.md) · [بعد: دیتابیس →](database.md)
 
 ## فلسفه UI در این پلتفرم
 

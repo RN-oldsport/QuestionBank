@@ -1,6 +1,6 @@
 # ۱۲. راه‌اندازی sandbox (پورت جدا)
 
-[← عیب‌یابی](11-troubleshooting.md) · [فهرست](README.md)
+[← عیب‌یابی](../operations/troubleshooting.md) · [فهرست](../README.md)
 
 PostgreSQL و Redis روی پورت‌های جدا (پیش‌فرض PG **5433**، Redis **6380**) برای اجرای stack بدون تداخل با PostgreSQL لوکال روی 5432.
 
@@ -107,5 +107,5 @@ databases/sandbox-fresh/
 
 ## مراجع
 
-- [راه‌اندازی عمومی](07-getting-started.md)
-- [توسعه](08-development.md)
+- [راه‌اندازی عمومی](getting-started.md)
+- [توسعه](../development%20agent%27s%20docs/development.md)

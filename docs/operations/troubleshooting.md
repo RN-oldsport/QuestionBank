@@ -1,6 +1,6 @@
 # ۱۱. عیب‌یابی
 
-[← پکیج‌ها](10-packages.md) · [فهرست](README.md)
+[← پکیج‌ها](../architecture/packages.md) · [فهرست](../README.md)
 
 ## Gateway
 
@@ -25,7 +25,7 @@
 | علامت | کار |
 |--------|-----|
 | `database "sso" does not exist` | از `sso_runtime` در URL استفاده کنید |
-| `relation does not exist` | اسکیما load نشده — [06-databases.md](06-databases.md) |
+| `relation does not exist` | اسکیما load نشده — [06-databases.md](../architecture/database.md) |
 | اتصال رد شد | PostgreSQL روشن؟ پورت 5432؟ user/password در `.env` |
 
 ## پورت اشغال
@@ -70,6 +70,6 @@ Gateway `cors({ origin: true, credentials: true })` دارد. درخواست ب�
 
 ## کمک بیشتر
 
-1. [07-getting-started.md](07-getting-started.md)
-2. [12-sandbox-fresh-setup.md](12-sandbox-fresh-setup.md) (محیط Docker)
-3. [03-architecture.md](03-architecture.md)
+1. [07-getting-started.md](../deployment/getting-started.md)
+2. [12-sandbox-fresh-setup.md](../deployment/sandbox-fresh-setup.md) (محیط Docker)
+3. [03-architecture.md](../architecture/overview.md)

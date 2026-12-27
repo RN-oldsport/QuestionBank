@@ -1,6 +1,6 @@
 # ۴. سرویس‌های بک‌اند
 
-[← معماری](03-architecture.md) · [فهرست](README.md) · [بعد: فرانت‌ها →](05-frontends.md)
+[← معماری](overview.md) · [فهرست](../README.md) · [بعد: فرانت‌ها →](frontends.md)
 
 ## خلاصه
 

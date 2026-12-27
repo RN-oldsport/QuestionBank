@@ -1,6 +1,6 @@
 # ۶. دیتابیس
 
-[← فرانت‌ها](05-frontends.md) · [فهرست](README.md) · [بعد: راه‌اندازی →](07-getting-started.md)
+[← فرانت‌ها](frontends.md) · [فهرست](../README.md) · [بعد: راه‌اندازی →](../deployment/getting-started.md)
 
 ## نقش پوشه `databases/`
 
@@ -95,7 +95,7 @@ pg_dump -h 127.0.0.1 -p 5432 -U postgres -d sso_runtime \
 
 ## دادهٔ اولیه (seed)
 
-برای محیط آمادهٔ dev: [راه‌اندازی sandbox](12-sandbox-fresh-setup.md) (`npm run sandbox:setup`). در غیر این صورت کاربر و دادهٔ تست را در DB لوکال یا migration/seed سرویس‌ها تعریف کنید.
+برای محیط آمادهٔ dev: [راه‌اندازی sandbox](../deployment/sandbox-fresh-setup.md) (`npm run sandbox:setup`). در غیر این صورت کاربر و دادهٔ تست را در DB لوکال یا migration/seed سرویس‌ها تعریف کنید.
 
 ## عیب‌یابی اتصال
 

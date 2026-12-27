@@ -1,6 +1,6 @@
 # ۹. احراز هویت و IAM
 
-[← توسعه](08-development.md) · [فهرست](README.md) · [بعد: پکیج‌ها →](10-packages.md)
+[← توسعه](../development%20agent%27s%20docs/development.md) · [فهرست](../README.md) · [بعد: پکیج‌ها →](../architecture/packages.md)
 
 ## مدل امنیتی کلی
 

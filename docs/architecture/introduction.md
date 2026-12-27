@@ -1,6 +1,6 @@
 # ۱. معرفی و مفاهیم پایه
 
-[← فهرست](README.md) · [بعد: ساختار پروژه →](02-project-structure.md)
+[← فهرست](../README.md) · [بعد: ساختار پروژه →](project-structure.md)
 
 ## هدف ریپو
 
@@ -84,12 +84,12 @@ npm run dev -w gateway
 npm run dev -w sso
 ```
 
-پکیج‌ها در [10-packages.md](10-packages.md) توضیح داده شده‌اند.
+پکیج‌ها در [10-packages.md](packages.md) توضیح داده شده‌اند.
 
 ## مسیر یادگیری پیشنهادی
 
-1. [ساختار پوشه‌ها](02-project-structure.md)
-2. [معماری](03-architecture.md)
-3. [راه‌اندازی از صفر](07-getting-started.md)
+1. [ساختار پوشه‌ها](project-structure.md)
+2. [معماری](overview.md)
+3. [راه‌اندازی از صفر](../deployment/getting-started.md)
 4. یک بار `npm run dev:stack` و باز کردن Shell + Login + IAM
-5. [احراز هویت و IAM](09-authentication-and-iam.md)
+5. [احراز هویت و IAM](../security/authentication-and-iam.md)

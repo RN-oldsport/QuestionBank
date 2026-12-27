@@ -26,6 +26,19 @@ footer{padding:10px 18px;border-radius:0 0 12px 12px}aside{margin:12px 0}
 dialog{width:min(510px,94vw);border:0;border-radius:14px;color:inherit;box-shadow:0 14px 60px #13284433}
 dialog::backdrop{background:#10274066}dialog math-field{display:block;width:100%;margin:14px 0;font-size:24px}
 dialog button{margin:3px}dialog h3{margin:4px}
+#diagram{width:min(820px,96vw)}#diagram [hidden]{display:none}
+#diagram button:disabled{opacity:.42;cursor:default}
+#diagram input{font:inherit;width:145px;border:1px solid #bacadb;border-radius:6px;padding:4px}
+#canvas{touch-action:none;background:radial-gradient(#d5dfe9 1px,transparent 1px) 0 0/2.77778% auto;background-size:2.77778% 5.26316%;border:1px solid #d5dfe9}
+svg.circuit{display:block;width:100%;height:auto;direction:ltr}
+.schematic{max-width:680px;margin:auto;break-inside:avoid}
+.schematic,#canvas [data-pin],#canvas [data-wire]{cursor:pointer}
+#canvas [data-part]{cursor:move}#cHint{font-size:13px;color:#425875}
+#canvas [data-handle=turn]{cursor:grab}#canvas [data-handle=size]{cursor:nwse-resize}
+#canvas{user-select:none}#meterOptions{background:#eff6ff;border-radius:8px;padding:8px 12px;margin:6px 0}
+#meterOptions summary{cursor:pointer;color:#155cbc}#meterOptions input[type=checkbox]{width:auto}
+#meterOptions label{display:inline-flex;align-items:center;gap:6px;margin:6px}
+#cInfo{color:#155cbc;font-size:13px;font-variant-numeric:tabular-nums}
 @media print{header,nav,footer,aside,dialog{display:none}body,article,.tiptap math-field{background:white!important;border:none!important;box-shadow:none}main,.tiptap{padding:0}}
 </style>
 <main>
@@ -39,5 +52,21 @@ dialog button{margin:3px}dialog h3{margin:4px}
 </main>
 <dialog id="modal"><h3>ویرایش عبارت</h3><div id="symbols" dir="ltr"></div><div id="holder"></div>
 <button class="primary" id="apply">ثبت عبارت</button><button id="cancel">انصراف</button></dialog>
+<dialog id="diagram" aria-labelledby="cTitle">
+<h3 id="cTitle">رسم مدار الکتریکی</h3>
+<span id="palette"></span><button id="clearCircuit">صفحهٔ خالی</button>
+<p id="cHint" role="status"></p><div id="canvas"></div>
+<label>مقدار یا نام <input id="cLabel" dir="auto" maxlength="24"></label>
+<button id="toggle">کلید</button>
+<button id="remove">حذف</button><button id="back" title="Ctrl+Z">واگرد</button>
+<output id="cInfo"></output>
+<details id="meterOptions" hidden>
+<summary>تنظیمات بیشتر</summary>
+<label><input id="ideal" type="checkbox">آرمانی</label>
+<label id="resistance">مقاومت داخلی (Ω) <input id="ohms" type="number" dir="ltr" min="0" step="any" required></label>
+<small id="meterHelp"></small>
+</details>
+<div><button id="commit" class="primary">ثبت مدار</button><button id="discard">انصراف</button></div>
+</dialog>
 <script>/*bundle*/</script>
 </html>

@@ -1,6 +1,6 @@
 # ۱۰. پکیج‌های مشترک (packages)
 
-[← IAM](09-authentication-and-iam.md) · [فهرست](README.md) · [بعد: عیب‌یابی →](11-troubleshooting.md)
+[← IAM](../security/authentication-and-iam.md) · [فهرست](../README.md) · [بعد: عیب‌یابی →](../operations/troubleshooting.md)
 
 ## چرا packages؟
 

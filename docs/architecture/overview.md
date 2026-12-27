@@ -1,6 +1,6 @@
 # ۳. معماری و جریان درخواست
 
-[← ساختار](02-project-structure.md) · [فهرست](README.md) · [بعد: سرویس‌ها →](04-services.md)
+[← ساختار](project-structure.md) · [فهرست](../README.md) · [بعد: سرویس‌ها →](modules.md)
 
 ## دیاگرام سطح بالا
 

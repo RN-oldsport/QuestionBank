@@ -11,4 +11,4 @@
 
 کاربر SSO با `scripts/sandbox/seed-minimal.mjs` (bcrypt) ساخته می‌شود.
 
-راهنمای کامل: [docs/12-sandbox-fresh-setup.md](../docs/12-sandbox-fresh-setup.md)
+راهنمای کامل: [docs/deployment/sandbox-fresh-setup.md](../../docs/deployment/sandbox-fresh-setup.md)

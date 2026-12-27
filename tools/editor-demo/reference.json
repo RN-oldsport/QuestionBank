@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2-draft",
+  "blocks": [
+    {"kind":"paragraph","direction":"rtl","runs":[
+      {"text":"مدار سری","bold":true},
+      {"text":" را بررسی کنید. اگر مقاومت لامپ ناچیز باشد، جریان I چند آمپر است؟"}
+    ]},
+    {"kind":"paragraph","direction":"ltr","runs":[{"latex":"I=\\frac{6}{2}"}]},
+    {"kind":"table","rows":[["V","R"],["6 V","2 Ω"]]},
+    {"kind":"image","alt":"مربع سیاه کنار شکل","width":12,"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="},
+    {"kind":"circuit","parts":[
+      {"id":"B1","type":"battery","x":160,"y":100,"angle":0,"label":"6 V"},
+      {"id":"R1","type":"resistor","x":540,"y":100,"angle":0,"label":"2 Ω"},
+      {"id":"L1","type":"lamp","x":540,"y":260,"angle":0,"label":"L1"},
+      {"id":"S1","type":"switch","x":160,"y":260,"angle":0,"label":"S1","closed":true}
+    ],"wires":[
+      ["B1:b","R1:a"],["R1:b","L1:b"],["L1:a","S1:b"],["S1:a","B1:a"]
+    ]}
+  ]
+}

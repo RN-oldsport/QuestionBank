@@ -1,6 +1,6 @@
 # دیتابیس‌های پلتفرم
 
-مستند کامل: **[docs/06-databases.md](../docs/06-databases.md)**
+مستند کامل: **[docs/architecture/database.md](../docs/architecture/database.md)**
 
 ## فایل‌ها
 
