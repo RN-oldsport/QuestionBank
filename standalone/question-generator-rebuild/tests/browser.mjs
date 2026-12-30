@@ -1,6 +1,7 @@
 // آزمون مرورگر روی ساخت نهایی و بدون اینترنت
 import { chromium } from 'playwright-core';
 import { preview, createServer } from 'vite';
+import { runChoiceFlow } from './choice-flow.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -332,6 +333,7 @@ try {
   assert.equal(await page.locator('.qg-preview .qg-expression').getAttribute('aria-label'), 'Formula f(-2)');
   await page.getByRole('dialog', { name: 'Question preview' }).getByRole('button', { name: 'Close' }).click();
   console.log('Keyboard locale switch, selection, formula labels, history and preview PASS');
+  await runChoiceFlow({ page, paper, press, type, click, wait, shot, field });
   const dev = await createServer({ server: { host: '127.0.0.1', port: 4191, hmr: false } });
   try {
     await dev.listen();

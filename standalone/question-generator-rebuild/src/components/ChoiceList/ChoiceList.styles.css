@@ -1,0 +1,77 @@
+/* چیدمان گزینه‌ها و انتقال سطر در عرض کم */
+.qg-choices {
+  padding: 8px 6% 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.qg-choices.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.qg-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+.qg-choices.horizontal .qg-choice {
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+  width: auto;
+}
+.qg-choice > div {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.qg-choice-label {
+  min-width: 2.2em;
+  padding-top: 10px;
+  font-weight: 700;
+}
+.qg-choice .qg-paper {
+  min-height: 52px;
+  padding: 8px 10px;
+  width: 100%;
+  border: 1px solid #d5dfe9;
+  border-radius: 8px;
+}
+.qg-choice .empty .tiptap:has(> p:only-child)::before {
+  inset-inline: 10px;
+  margin-block-start: 0;
+}
+.qg-choice-add {
+  align-self: flex-start;
+  height: auto;
+  min-height: 35px;
+  white-space: nowrap;
+}
+.qg-choices.horizontal .qg-choice-add {
+  flex: 1 0 100%;
+}
+.qg-preview-choices {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.qg-preview-choices.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.qg-preview-choices.horizontal .qg-preview-choice {
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+}
+.qg-preview-choice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+@media (max-width: 620px) {
+  .qg-choices,
+  .qg-preview-choices {
+    padding-inline: 12px;
+  }
+}

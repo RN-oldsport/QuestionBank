@@ -14,3 +14,9 @@
 | اجزای ویرایشگر و رسم تابع | [DEC-012](DEC-012.md) | approved-by-owner |
 | الزام سراسری تنظیم‌پذیری برای بخشنامه‌ها و نسخه‌بندی تنظیمات | [DEC-013](DEC-013.md) | approved-by-owner |
 | جهت‌گیری فنی رابط ویرایشگر | [DEC-014](DEC-014.md) | تأیید کلیات |
+| سابقهٔ آزمایش چندگزینه‌ای پیشین | [DEC-016](DEC-016.md) | approved-by-owner |
+| دامنهٔ نسخهٔ اولیه با پیاده‌سازی واقعی QuestionGenerator | [DEC-019](DEC-019.md) | approved-by-owner |
+| اصول پایدار ویرایشگر و استقلال پیاده‌سازی | [DEC-020](DEC-020.md) | approved-by-owner |
+| حفظ نسخهٔ تأییدشده و ارزیابی گام بعد روی برنچ جدا | [DEC-021](DEC-021.md) | approved-by-owner |
+| رفتار و برچسب گزینه‌ها | [DEC-022](DEC-022.md) | approved-by-owner |
+| نوع سؤال و ویرایش گزینه‌ها | [DEC-023](DEC-023.md) | approved-by-owner |

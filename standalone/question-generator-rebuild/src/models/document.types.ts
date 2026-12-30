@@ -35,7 +35,24 @@ export interface IParagraph extends ILayout {
   style: 'paragraph' | 'heading' | 'subtitle' | 'bullet' | 'ordered';
   units: readonly (TUnit | { type: 'softBreak' })[];
 }
+export type TQuestionType = 'descriptive' | 'multipleChoice';
+export type TChoiceLayout = 'vertical' | 'horizontal';
+export type TChoiceLabeling = 'persianDigits' | 'abjad' | 'latinLower' | 'latinUpper' | 'digits';
+export interface IChoiceContent extends ILayout {
+  paragraphs: readonly IParagraph[];
+}
+export interface IChoice {
+  id: string;
+  content: IChoiceContent;
+}
+export interface IChoiceGroup {
+  layout: TChoiceLayout;
+  labeling: TChoiceLabeling;
+  items: readonly IChoice[];
+}
 export interface IAuthoringDocument {
   page: ILayout;
   content: ILayout & { paragraphs: readonly IParagraph[] };
+  questionType?: TQuestionType;
+  choices?: IChoiceGroup;
 }

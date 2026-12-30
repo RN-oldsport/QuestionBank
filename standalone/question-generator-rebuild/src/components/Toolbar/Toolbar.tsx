@@ -7,6 +7,7 @@
 import { useState, useContext } from 'react';
 import { messagesContext } from '../../i18n/messages';
 import { SCOPES, STYLES, ALIGNMENTS, DEFAULT_COLOR, DEFAULT_FONT, DEFAULT_SIZE } from './Toolbar.constants';
+import { CHOICE_LABELINGS, CHOICE_LAYOUTS, QUESTION_TYPES } from '../../models/choices.constants';
 import type { IToolbarProps, TToolbarScope } from './Toolbar.types';
 import {
   Undo2,
@@ -40,7 +41,16 @@ import { closeHistory } from '@tiptap/pm/history';
  * Props
  * __________________________________________________________________________________________________________________________
  */
-export function Toolbar({ editor: e, formula }: IToolbarProps) {
+export function Toolbar({
+  editor: e,
+  formula,
+  questionType,
+  choiceLayout,
+  choiceLabeling,
+  onQuestionType,
+  onChoiceLayout,
+  onChoiceLabeling,
+}: IToolbarProps) {
   /**
    * States
    * __________________________________________________________________________________________________________________________
@@ -125,6 +135,23 @@ export function Toolbar({ editor: e, formula }: IToolbarProps) {
    */
   return (
     <>
+      <nav aria-label={messages.questionType}>
+        <div>
+          {menu(messages.questionType, QUESTION_TYPES, questionType, onQuestionType, (key) => messages[key])}
+          {questionType === 'multipleChoice' && (
+            <>
+              {menu(messages.choiceLayout, CHOICE_LAYOUTS, choiceLayout, onChoiceLayout, (key) => messages[key])}
+              {menu(
+                messages.choiceLabeling,
+                CHOICE_LABELINGS,
+                choiceLabeling,
+                onChoiceLabeling,
+                (key) => messages[key],
+              )}
+            </>
+          )}
+        </div>
+      </nav>
       <nav aria-label={messages.formatting}>
         <div>
           {action(messages.undo, Undo2, e.can().undo() ? () => chain().undo().run() : undefined)}

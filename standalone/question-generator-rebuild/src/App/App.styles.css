@@ -140,6 +140,10 @@ body:has(#root > main > .qg) {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+.qg-stem .qg-paper {
+  min-height: 0;
+  padding-block: 16px 10px;
+}
 .qg-paper h2 {
   font-size: 1.25em;
   color: #165993;
@@ -147,6 +151,9 @@ body:has(#root > main > .qg) {
 }
 .qg-paper p {
   margin: 6px 0;
+}
+.qg .empty .tiptap {
+  position: relative;
 }
 .qg .empty .tiptap:has(> p:only-child)::before {
   content: attr(data-placeholder);
@@ -284,6 +291,10 @@ body:has(#root > main > .qg) {
   .qg-paper {
     padding: 15px;
     min-height: 265px;
+  }
+  .qg-stem .qg-paper {
+    min-height: 0;
+    padding-block: 12px 8px;
   }
   .qg .inspect {
     padding: 10px;

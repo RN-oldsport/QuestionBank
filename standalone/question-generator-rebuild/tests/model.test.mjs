@@ -53,6 +53,50 @@ test('validate and reopen text, marks, break and math', () => {
   assert.equal(validDocument(doc), false);
   assert.equal(validDocument(null), false);
 });
+test('legacy documents stay valid and choice identity is independent', async () => {
+  const { emptyChoiceContent, choiceLabel, defaultChoiceGroup } = await import('../src/models/choices.ts');
+  const legacy = {
+    page: defaults,
+    content: { ...inherited, paragraphs: [{ ...inherited, style: 'paragraph', units: [] }] },
+  };
+  assert.ok(validDocument(legacy));
+  const group = defaultChoiceGroup();
+  const doc = {
+    ...legacy,
+    questionType: 'multipleChoice',
+    choices: {
+      ...group,
+      items: [
+        {
+          id: 'C01',
+          content: {
+            ...emptyChoiceContent(),
+            paragraphs: [
+              {
+                ...inherited,
+                style: 'paragraph',
+                units: [{ type: 'TextUnit', value: { language: 'fa', direction: 'auto', runs: [{ text: 'یک', format: {} }] } }],
+              },
+            ],
+          },
+        },
+        { id: 'C02', content: emptyChoiceContent() },
+      ],
+    },
+  };
+  assert.ok(validDocument(doc));
+  assert.equal(choiceLabel('abjad', 0), 'الف');
+  assert.equal(choiceLabel('persianDigits', 0), '۱');
+  assert.equal(choiceLabel('latinLower', 1), 'b');
+  assert.equal(choiceLabel('latinUpper', 2), 'C');
+  assert.equal(choiceLabel('digits', 0), '1');
+  doc.choices.items[1].id = 'C01';
+  assert.equal(validDocument(doc), false);
+  doc.choices.items[1].id = 'C02';
+  doc.choices.layout = 'diagonal';
+  assert.equal(validDocument(doc), false);
+  assert.equal(validDocument({ ...legacy, questionType: 'multipleChoice' }), false);
+});
 test('no legacy source or runtime dependency', () => {
   for (const file of readdirSync('src', { recursive: true }).filter((x) => /\.(tsx?|css)$/.test(x))) {
     assert.doesNotMatch(

@@ -26,9 +26,11 @@
 
 ## راهنمای مطالعهٔ پلتفرم
 
+**QuestionGenerator، نسخهٔ اولیه با پیاده‌سازی واقعی** — [دامنهٔ مصوب](decisions/DEC-019.md) · [برنامهٔ ساخت و آزمون](development%20agent%27s%20docs/question-generator-plan.md) · [مستندات همراه بستهٔ مستقل](../standalone/question-generator-rebuild/docs/README.md)
+
 حسابان ۲ — [گزینه‌های پیاده‌سازی و برنامهٔ پیشنهادی](development%20agent%27s%20docs/calculus-plan.md)
 
-بانک سؤال — [نیازمندی‌های بانک](product/requirements/question-bank-prd.md) · [حسابان ۲](product/requirements/subjects/calculus-prd.md) · [معماری ویرایشگر](architecture/editor.md) · [مدل سؤال](architecture/question-model.md) · [تنظیمات](architecture/configuration.md) · [ویرایشگر مشترک](product/requirements/editor-prd.md) · [برنامهٔ توسعه و پذیرش ویرایشگر](development%20agent%27s%20docs/editor-plan.md) · [کاربران ویرایشگر](product/user-roles/teachers.md)
+بانک سؤال — [نیازمندی‌های بانک](product/requirements/question-bank-prd.md) · [حسابان ۲](product/requirements/subjects/calculus-prd.md) · [معماری ویرایشگر](architecture/editor.md) · [مدل سؤال](architecture/question-model.md) · [تنظیمات](architecture/configuration.md) · [ویرایشگر مشترک](product/requirements/editor-prd.md) · [سوابق توسعه و پذیرش ویرایشگر](development%20agent%27s%20docs/editor-plan.md) · [کاربران ویرایشگر](product/user-roles/teachers.md)
 
 | # | سند | محتوا |
 |---|-----|--------|

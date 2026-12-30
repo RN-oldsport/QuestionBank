@@ -7,8 +7,8 @@
 import { Node } from '@tiptap/core';
 import { renderFormula } from './field';
 import { validFormula } from './validate';
-import type { IFormulaRequest } from './MathUnit.types';
-export function formula(open: (r: IFormulaRequest) => void) {
+import { FORMULA_OPEN_EVENT } from './MathUnit.constants';
+export function formula() {
   return Node.create({
     name: 'formula',
     inline: true,
@@ -37,7 +37,13 @@ export function formula(open: (r: IFormulaRequest) => void) {
             event.preventDefault();
             event.stopPropagation();
             const from = getPos();
-            if (from !== undefined) open({ from, to: from + 1, latex });
+            if (from !== undefined)
+              dom.dispatchEvent(
+                new CustomEvent(FORMULA_OPEN_EVENT, {
+                  bubbles: true,
+                  detail: { from, to: from + 1, latex },
+                }),
+              );
           },
           true,
         );

@@ -10,7 +10,6 @@ import { Subscript } from '@tiptap/extension-subscript';
 import { Superscript } from '@tiptap/extension-superscript';
 import { TextStyleKit } from '@tiptap/extension-text-style';
 import { DEFAULT_LAYOUT, INHERITED_LAYOUT } from './direction/layout.constants';
-import type { IFormulaRequest } from '../units/MathUnit/MathUnit.types';
 import { formula } from '../units/MathUnit/extension';
 import { unitEngine } from './units/engine';
 const layout = Extension.create({
@@ -47,7 +46,7 @@ const direction = Mark.create({
   ],
   renderHTML: ({ mark }) => ['span', { 'data-local-dir': mark.attrs.dir }, 0],
 });
-export function extensions(open: (r: IFormulaRequest) => void) {
+export function extensions() {
   return [
     StarterKit.configure({
       blockquote: false,
@@ -63,7 +62,7 @@ export function extensions(open: (r: IFormulaRequest) => void) {
     TextStyleKit,
     layout,
     direction,
-    formula(open),
+    formula(),
     unitEngine,
   ];
 }

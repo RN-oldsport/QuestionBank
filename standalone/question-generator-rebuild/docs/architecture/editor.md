@@ -24,10 +24,11 @@
 
 ```text
 QuestionGenerator
-├── Toolbar                    دریافت وضعیت و ارسال فرمان
-├── EditorSurface              یک نمونهٔ Tiptap برای متن پیوسته
+├── Toolbar                    دریافت وضعیت و ارسال فرمان به بخش فعال
+├── AuthoringEditor            صورت سؤال؛ یک نمونهٔ Tiptap برای متن پیوسته
 │   └── Page → Content → Paragraph → TextUnit | MathUnit
-├── StructureViewer            مشاهدهٔ اختیاری، خواندن وضعیت همان نمونه
+├── ChoiceList                 فقط در نوع چندگزینه‌ای؛ یک AuthoringEditor برای هر گزینه
+├── StructureViewer            مشاهدهٔ اختیاری صورت سؤال
 └── QuestionPreviewer          نمایش مستقل از روی محتوای سند
 ```
 
@@ -84,7 +85,16 @@ interface IParagraph extends IContainerSettings {
   units: readonly (TUnit | { type: 'softBreak' })[]
 }
 interface IContent extends IContainerSettings { paragraphs: readonly IParagraph[] }
-interface IAuthoringDocument { page: IContainerSettings, content: IContent }
+interface IAuthoringDocument {
+  page: IContainerSettings
+  content: IContent
+  questionType?: 'descriptive' | 'multipleChoice'
+  choices?: {
+    layout: 'vertical' | 'horizontal'
+    labeling: 'persianDigits' | 'abjad' | 'latinLower' | 'latinUpper' | 'digits'
+    items: readonly { id: string, content: IContent }[]
+  }
+}
 interface IUnitDefinition<K extends keyof IUnitValues, TView> {
   type: K
   creation: 'typing' | 'toolbar'
@@ -129,3 +139,11 @@ interface IQuestionPreviewerProps { value: IAuthoringDocument, locale?: TLocale 
 ۱. پیش از بازکردن MathLive محل درج یا انتخاب را ذخیره کنید. ورود به ابزار تغییر سند نیست. انتخاب یک فرمول و اجرای «فرمول» یا کلیک روی فرمول، مقدار همان واحد را برای اصلاح باز کند. حرکت با کلیدهای جهت از کنار آن عبور کند و ابزار را باز نکند.
 ۲. اگر متن ساده انتخاب شده، پیشنهاد می‌شود آن را مقدار اولیه بگیرید. فقط پس از اعتبارسنجی و تأیید جایگزین شود. در انتخاب چندنوعی فرمان تبدیل غیرفعال بماند. خطا در همان ابزار با امکان اصلاح نمایش داده شود.
 ۳. لغو با Escape یا دکمهٔ انصراف، محتوا و انتخاب قبلی را بدون رویداد تغییر برگرداند. تأیید درج یا اصلاح یک تغییر قابل واگرد بسازد. هنگام اصلاح، شناسهٔ فرمول حفظ شود. پس از تأیید، مکان‌نما بعد از فرمول برای ادامهٔ همان سطر آماده باشد. بازگشت از ابزار نباید به نمونهٔ دیگری تمرکز بدهد.
+
+#### نوع سؤال و گزینه‌ها
+
+طبق [DEC-023](../decisions/DEC-023.md)، سند قبلی بدون `questionType` تشریحی خوانده می‌شود. فیلدهای تازه اختیاری‌اند تا مصرف‌کنندهٔ قبلی همان قرارداد را ببیند. در نوع چندگزینه‌ای هر گزینه شناسهٔ پایدار جدا از برچسب نمایشی دارد. تغییر چیدمان یا شیوهٔ شماره‌گذاری محتوا و شناسه را عوض نمی‌کند. بازگشت به تشریحی گزینه‌ها را در همان نشست پنهان و حفظ می‌کند.
+
+صورت سؤال در چندگزینه‌ای با محتوا بلند می‌شود و از ابتدا فضای خالی بزرگ رزرو نمی‌کند. کادر هر گزینه عرض ردیف را می‌گیرد و متن راهنما داخل همان کادر می‌ماند. صورت سؤال و هر گزینه نمونهٔ جداگانهٔ `AuthoringEditor` دارند تا Enter و Tab در صورت سؤال رفتار بند را نگه دارد و میانبر گزینه به MathLive یا صورت سؤال سرایت نکند. نوار ابزار روی نمونهٔ فعال اعمال می‌شود. واگرد هر نمونه جداست. مشاهده‌گر ساختار همچنان صورت سؤال را می‌خواند. پیش‌نمایش نوع، چیدمان و برچسب را از همان سند می‌سازد و در عرض کم گزینه‌های افقی را به سطر بعد می‌برد.
+
+سقف تعداد، چیدمان اولیه و شیوهٔ برچسب در ثابت‌های محلی بسته‌اند و چهار گزینهٔ ثابت نیستند. تعیین پاسخ صحیح، جابه‌جایی گزینه، بارم و ذخیرهٔ دائمی در این گام نیستند.
